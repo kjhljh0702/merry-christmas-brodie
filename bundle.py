@@ -13,7 +13,7 @@ def embed(match):
 
 html = re.sub(r"assets/[a-z0-9-]+\.png", embed, source.read_text(encoding="utf-8"))
 data = html.encode("utf-8")
-if hashlib.sha256(data).hexdigest() != "715458d964584d0d03a2e4560530bf7309054b29394abf1e241bee40d09b8d1e":
+if hashlib.sha256(data).hexdigest() != "8b01ff01f5f76d07a5ac0c6d5e5609ee45b3bff784d83477aa50ee3d04119eb1":
     raise ValueError("Card does not match the original")
 out = root / "dist" / source.name
 out.parent.mkdir(exist_ok=True)
